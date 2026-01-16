@@ -115,7 +115,7 @@ defmodule Wax.AttestationStatementFormat.TPM do
         %{"x5c" => _} = att_stmt,
         auth_data,
         client_data_hash,
-        %Wax.Challenge{attestation: "direct"} = challenge
+        %Wax.Challenge{} = challenge
       ) do
     with :ok <- valid_cbor?(att_stmt),
          :ok <- version_valid?(att_stmt),
@@ -136,7 +136,7 @@ defmodule Wax.AttestationStatementFormat.TPM do
         %{"ecdaaKeyId" => _},
         _auth_data,
         _client_data_hash,
-        %Wax.Challenge{attestation: "direct"}
+        %Wax.Challenge{}
       ) do
     {:error, %Wax.AttestationVerificationError{type: :tpm, reason: :unsupported_ecdaa}}
   end

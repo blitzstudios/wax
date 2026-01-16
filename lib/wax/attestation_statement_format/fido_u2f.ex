@@ -8,7 +8,7 @@ defmodule Wax.AttestationStatementFormat.FIDOU2F do
         att_stmt,
         auth_data,
         client_data_hash,
-        %Wax.Challenge{attestation: "direct"} = challenge
+        %Wax.Challenge{} = challenge
       ) do
     with :ok <- valid_cbor?(att_stmt),
          {:ok, pub_key} <- extract_and_verify_public_key(att_stmt),

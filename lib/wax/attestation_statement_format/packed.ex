@@ -264,7 +264,7 @@ defmodule Wax.AttestationStatementFormat.Packed do
         %{"x5c" => _} = att_stmt,
         auth_data,
         client_data_hash,
-        %Wax.Challenge{attestation: "direct"} = challenge
+        %Wax.Challenge{} = challenge
       ) do
     with :ok <- valid_cbor?(att_stmt),
          :ok <- valid_attestation_certificate?(List.first(att_stmt["x5c"]), auth_data),
@@ -288,7 +288,7 @@ defmodule Wax.AttestationStatementFormat.Packed do
         %{"ecdaaKeyId" => _},
         _auth_data,
         _client_hash_data,
-        %Wax.Challenge{attestation: "direct"}
+        %Wax.Challenge{}
       ) do
     {:error, %Wax.AttestationVerificationError{type: :packed, reason: :unsupported_ecdaa}}
   end
