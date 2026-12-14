@@ -461,8 +461,14 @@ defmodule Wax.AttestationStatementFormat.TPM do
       end
     )
     |> elem(2)
+    |> extension_value_binary()
     |> String.slice(2..-1//-1)
   end
+
+  # OTP 27+ / newer :public_key decode may wrap extension values as {:asn1_OPENTYPE, bin}.
+  defp extension_value_binary({:asn1_OPENTYPE, value}), do: extension_value_binary(value)
+  defp extension_value_binary(value) when is_binary(value), do: value
+  defp extension_value_binary(value) when is_list(value), do: :erlang.list_to_binary(value)
 
   defp to_erlang_curve(@tpm_ecc_nist_p192), do: :pubkey_cert_records.namedCurves(:secp192r1)
   defp to_erlang_curve(@tpm_ecc_nist_p224), do: :pubkey_cert_records.namedCurves(:secp224r1)
